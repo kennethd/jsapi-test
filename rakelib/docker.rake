@@ -37,7 +37,6 @@ namespace :docker do
       "--no-cache",
       # "--progress plain",
       # --build-arg will not persist in container, but may be referenced in Dockerfile
-      "--build-arg PY3VER=#{PY3VER}",
       "--build-arg GIT_BRANCH=#{git_branch}",
       "--build-arg GIT_HASH=#{git_hash}",
       "--build-arg BUILD_DATE=#{build_date}",
@@ -57,7 +56,6 @@ namespace :docker do
       tag = resolve_docker_tag(args.tag)
       build_date = Date.today.strftime("%Y-%m-%d")
       cmd = [
-        "PY3VER=#{PY3VER}",
         "GIT_BRANCH=#{git_branch}",
         "GIT_HASH=#{git_hash}",
         "BUILD_DATE=#{build_date}",
