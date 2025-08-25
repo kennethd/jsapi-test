@@ -1,0 +1,24 @@
+
+services:
+  jsapi:
+    image: jsapi-test:${JSAPI_TEST_VERSION:-node-24-trixie-slim}
+    container_name: jsapi-test
+    build: .
+    ports:
+      - ${JSAPI_TEST_LISTEN_PORT:-8088}:80
+      - 1717:1717
+      - 9001:9001
+      - 8999:8999
+    environment:
+      BUILD_DATE: "${BUILD_DATE}"
+      GIT_BRANCH: "${GIT_BRANCH}"
+      GIT_HASH: "${GIT_HASH}"
+      JSAPI_TEST_LISTEN_PORT: "${JSAPI_TEST_LISTEN_PORT:-8080}"
+      JSAPI_TEST_EXPRESSJS_PORT: 8999
+    volumes:
+      - data:/node/jsapi-test-data
+
+volumes:
+  data:
+    name: jsapi-test-data
+

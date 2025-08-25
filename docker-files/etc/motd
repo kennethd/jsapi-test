@@ -1,0 +1,18 @@
+
+Welcome to jsapi-test container
+
+PORTS IN USE
+
+*nginx/8088 may be overridden @ build time; docker-compose supports JSAPI_TEST_LISTEN_PORT env var to override
+*avoid 90xx, ..., 99xx ; reserved for pyapi-test project this project is based on
+
+Exposed As | Internal | Process Name     | Notes
+-----------+----------+------------------+-----------------------------------
+8088       | 80       | nginx            | *8088 is default; see note^
+-----------+----------+------------------+-----------------------------------
+9001       | 9901     | supervisor       | monitor/manage supervisor processes
+-----------+----------+------------------+-----------------------------------
+           |          | locust           | monitor locust output
+-----------+----------+------------------+-----------------------------------
+8999       | unix     | expressjs        |
+-----------+----------+------------------+-----------------------------------
